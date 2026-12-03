@@ -1,6 +1,6 @@
 import path from "node:path";
 import axe from "axe-core";
-import { launchBrowser } from "./browser.js";
+import { launchBrowser, SKIPPED_RESOURCE_TYPES } from "./browser.js";
 import { config } from "../config.js";
 import { assertPublicHost } from "./urlGuard.js";
 import { findSession } from "./sessions.js";
@@ -66,6 +66,13 @@ export async function runAudit(url: string): Promise<AuditOutcome> {
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 FixMyUI/0.1",
     });
     const page = await context.newPage();
+
+    // On the small public server, skip videos/audio: big downloads that don't affect the audit
+    if (config.publicMode) {
+      await page.route("**/*", (route) =>
+        SKIPPED_RESOURCE_TYPES.has(route.request().resourceType()) ? route.abort() : route.continue(),
+      );
+    }
 
     // Record Largest Contentful Paint as the page loads
     await page.addInitScript(() => {
