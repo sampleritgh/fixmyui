@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+.env
+.env.local
+apps/api/screenshots/
+# saved login sessions contain your cookies: never commit them
+apps/api/sessions/
+*.log
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo

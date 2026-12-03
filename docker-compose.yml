@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fixmyui-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fixmyui
+      POSTGRES_PASSWORD: fixmyui
+      POSTGRES_DB: fixmyui
+    ports:
+      - "5432:5432"
+    volumes:
+      - fixmyui-data:/var/lib/postgresql/data
+
+volumes:
+  fixmyui-data:
